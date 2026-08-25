@@ -1,0 +1,35 @@
+stezkoy-telegram-audit:
+  admin:
+    connection_heading: Telegram
+    connection_intro: Настройте подключение к Telegram-боту.
+    bot_token_label: Токен бота
+    bot_token_help: "Токен от @BotFather"
+    chat_id_label: ID чата
+    chat_id_help: "-1001234567890 для групп/каналов, @username для публичных каналов"
+    use_topic_switch: Режим топиков
+    use_topic_help: Включите, чтобы отправлять сообщения в конкретный топик форума
+    topic_id_label: ID топика
+    topic_id_help: ID топика в группе-форуме
+    use_proxy_switch: Использовать прокси
+    use_proxy_help: Включите, если api.telegram.org недоступен с вашего сервера (требуется cURL)
+    proxy_label: Прокси
+    proxy_help: "socks5://127.0.0.1:1080"
+    test_button: Отправить тестовое сообщение
+    test_ok: Тестовое сообщение отправлено, проверьте Telegram
+    test_failed: Не удалось отправить запрос
+
+    features_heading: Уведомления
+    features_intro: Выберите, какие события отправлять в Telegram.
+    notify_on_register_label: Регистрация нового пользователя
+    notify_on_register_help: Отправляет уведомление, когда новый пользователь создаёт аккаунт
+    notify_on_email_confirmed_label: Подтверждение email
+    notify_on_email_confirmed_help: Отправляет уведомление, когда пользователь подтверждает свой email
+    notify_on_flag_label: Жалоба на тему
+    notify_on_flag_help: Отправляет уведомление, когда на тему поступает жалоба
+
+    test_message: "🧪 Тестовое уведомление от Telegram Audit\n👤 {username}\nЕсли вы видите это сообщение, подключение работает корректно."
+
+  messages:
+    user_registered: "Новый пользователь: <a href=\"{profile_url}\">{username}</a>\nEmail: {email}"
+    email_confirmed: "Email подтверждён: <a href=\"{profile_url}\">{username}</a>\nEmail: {email}"
+    discussion_flagged: 'Жалоба на тему: <a href="{discussion_url}">{discussion_title}</a>'

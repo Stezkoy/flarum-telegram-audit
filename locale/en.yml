@@ -1,0 +1,35 @@
+stezkoy-telegram-audit:
+  admin:
+    connection_heading: Telegram
+    connection_intro: Configure the connection to the Telegram bot.
+    bot_token_label: Bot Token
+    bot_token_help: "Token from @BotFather"
+    chat_id_label: Chat ID
+    chat_id_help: "-1001234567890 for groups/channels, @username for public channels"
+    use_topic_switch: Topic mode
+    use_topic_help: Enable to send messages to a specific topic in a forum group
+    topic_id_label: Topic ID
+    topic_id_help: Topic ID from the forum group
+    use_proxy_switch: Use proxy
+    use_proxy_help: Enable if api.telegram.org is not accessible from your server (requires cURL)
+    proxy_label: Proxy
+    proxy_help: "socks5://127.0.0.1:1080"
+    test_button: Send test message
+    test_ok: Test message sent — check Telegram
+    test_failed: Failed to send the request
+
+    features_heading: Notifications
+    features_intro: Choose which events to send to Telegram.
+    notify_on_register_label: New user registration
+    notify_on_register_help: Sends a notification when a new user creates an account
+    notify_on_email_confirmed_label: Email confirmed
+    notify_on_email_confirmed_help: Sends a notification when a user confirms their email address
+    notify_on_flag_label: Discussion flagged
+    notify_on_flag_help: Sends a notification when a discussion receives a flag (report)
+
+    test_message: "🧪 Test notification from Telegram Audit\n👤 {username}\nIf you see this message, your connection is working correctly."
+
+  messages:
+    user_registered: "New user: <a href=\"{profile_url}\">{username}</a>\nEmail: {email}"
+    email_confirmed: "Email confirmed: <a href=\"{profile_url}\">{username}</a>\nEmail: {email}"
+    discussion_flagged: 'Discussion flagged: <a href="{discussion_url}">{discussion_title}</a>'
