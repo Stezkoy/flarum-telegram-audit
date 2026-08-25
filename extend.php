@@ -1,16 +1,15 @@
 <?php
 
-use Flarum\Discussion\Event\Locked;
+use Flarum\Discussion\Event\Hidden;
 use Flarum\Discussion\Event\Renamed;
-use Flarum\Discussion\Event\Unlocked;
+use Flarum\Discussion\Event\Restored;
 use Flarum\Extend;
 use Flarum\Flags\Event\Created as FlagCreated;
-use Flarum\Flags\Event\Deleted as FlagDeleted;
+use Flarum\Flags\Event\Deleting as FlagDeleting;
 use Flarum\User\Event\Activated;
 use Flarum\User\Event\Deleted as UserDeleted;
 use Flarum\User\Event\Registered;
-use Flarum\User\Event\Suspended;
-use Flarum\User\Event\Unsuspended;
+use Flarum\User\Event\Saving;
 use Stezkoy\FlarumTelegramAudit\Api\TestMessageController;
 use Stezkoy\FlarumTelegramAudit\Listeners\DiscussionFlagged;
 use Stezkoy\FlarumTelegramAudit\Listeners\DiscussionLocked;
@@ -21,7 +20,6 @@ use Stezkoy\FlarumTelegramAudit\Listeners\FlagDeleted as FlagDeletedListener;
 use Stezkoy\FlarumTelegramAudit\Listeners\UserDeleted as UserDeletedListener;
 use Stezkoy\FlarumTelegramAudit\Listeners\UserRegistered;
 use Stezkoy\FlarumTelegramAudit\Listeners\UserSuspended;
-use Stezkoy\FlarumTelegramAudit\Listeners\UserUnsuspended;
 use Stezkoy\FlarumTelegramAudit\TelegramServiceProvider;
 
 return [
@@ -31,13 +29,12 @@ return [
         ->listen(Registered::class, UserRegistered::class)
         ->listen(Activated::class, EmailConfirmed::class)
         ->listen(FlagCreated::class, DiscussionFlagged::class)
-        ->listen(FlagDeleted::class, FlagDeletedListener::class)
-        ->listen(Suspended::class, UserSuspended::class)
-        ->listen(Unsuspended::class, UserUnsuspended::class)
+        ->listen(FlagDeleting::class, FlagDeletedListener::class)
+        ->listen(Saving::class, UserSuspended::class)
         ->listen(UserDeleted::class, UserDeletedListener::class)
         ->listen(Renamed::class, DiscussionRenamed::class)
-        ->listen(Locked::class, DiscussionLocked::class)
-        ->listen(Unlocked::class, DiscussionUnlocked::class),
+        ->listen(Hidden::class, DiscussionLocked::class)
+        ->listen(Restored::class, DiscussionUnlocked::class),
 
     (new Extend\Routes('api'))
         ->post('/telegram-audit/test', 'stezkoy-telegram-audit.test', TestMessageController::class),

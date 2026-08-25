@@ -2,7 +2,7 @@
 
 namespace Stezkoy\FlarumTelegramAudit\Listeners;
 
-use Flarum\Discussion\Event\Unlocked;
+use Flarum\Discussion\Event\Restored;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -17,7 +17,7 @@ class DiscussionUnlocked
         private readonly UrlGenerator $url,
     ) {}
 
-    public function handle(Unlocked $event): void
+    public function handle(Restored $event): void
     {
         if (!in_array($this->settings->get('stezkoy-telegram-audit.notify_on_discussion_unlocked'), [true, '1', 1], true)) {
             return;

@@ -2,7 +2,7 @@
 
 namespace Stezkoy\FlarumTelegramAudit\Listeners;
 
-use Flarum\Flags\Event\Deleted;
+use Flarum\Flags\Event\Deleting;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -17,7 +17,7 @@ class FlagDeleted
         private readonly UrlGenerator $url,
     ) {}
 
-    public function handle(Deleted $event): void
+    public function handle(Deleting $event): void
     {
         if (!in_array($this->settings->get('stezkoy-telegram-audit.notify_on_flag_deleted'), [true, '1', 1], true)) {
             return;

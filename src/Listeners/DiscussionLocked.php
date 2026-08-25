@@ -2,7 +2,7 @@
 
 namespace Stezkoy\FlarumTelegramAudit\Listeners;
 
-use Flarum\Discussion\Event\Locked;
+use Flarum\Discussion\Event\Hidden;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -17,7 +17,7 @@ class DiscussionLocked
         private readonly UrlGenerator $url,
     ) {}
 
-    public function handle(Locked $event): void
+    public function handle(Hidden $event): void
     {
         if (!in_array($this->settings->get('stezkoy-telegram-audit.notify_on_discussion_locked'), [true, '1', 1], true)) {
             return;
