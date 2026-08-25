@@ -24,12 +24,21 @@ class DiscussionFlagged
         }
 
         $flag = $event->flag;
-        $discussion = $flag->post->discussion;
+        $post = $flag->post;
+        $discussion = $post->discussion;
 
-        $message = $this->translator->trans('stezkoy-telegram-audit.messages.discussion_flagged', [
-            '{discussion_title}' => $discussion->title,
-            '{discussion_url}' => $this->url->to('forum')->route('discussion', ['id' => $discussion->id]),
-        ]);
+        if ($post->number === 1) {
+            $message = $this->translator->trans('stezkoy-telegram-audit.messages.discussion_flagged', [
+                '{discussion_title}' => $discussion->title,
+                '{discussion_url}' => $this->url->to('forum')->route('discussion', ['id' => $discussion->id, 'n' => $post->number]),
+            ]);
+        } else {
+            $message = $this->translator->trans('stezkoy-telegram-audit.messages.reply_flagged', [
+                '{discussion_title}' => $discussion->title,
+                '{post_number}' => $post->number,
+                '{post_url}' => $this->url->to('forum')->route('discussion', ['id' => $discussion->id, 'n' => $post->number]),
+            ]);
+        }
 
         $this->notifier->dispatch($message);
     }

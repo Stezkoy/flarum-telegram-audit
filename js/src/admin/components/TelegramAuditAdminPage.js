@@ -1,7 +1,6 @@
 import ExtensionPage from 'flarum/admin/components/ExtensionPage';
 import Button from 'flarum/common/components/Button';
 import Switch from 'flarum/common/components/Switch';
-import extractText from 'flarum/common/utils/extractText';
 
 const PREFIX = 'stezkoy-telegram-audit';
 
@@ -11,9 +10,16 @@ export default class TelegramAuditAdminPage extends ExtensionPage {
 
     this.setting(PREFIX + '.use_topic_id', '');
     this.setting(PREFIX + '.use_proxy', '');
-    this.setting(PREFIX + '.notify_on_register', '1');
-    this.setting(PREFIX + '.notify_on_email_confirmed', '1');
-    this.setting(PREFIX + '.notify_on_flag', '1');
+    this.setting(PREFIX + '.notify_on_register', '');
+    this.setting(PREFIX + '.notify_on_email_confirmed', '');
+    this.setting(PREFIX + '.notify_on_flag', '');
+    this.setting(PREFIX + '.notify_on_flag_deleted', '');
+    this.setting(PREFIX + '.notify_on_user_suspended', '');
+    this.setting(PREFIX + '.notify_on_user_unsuspended', '');
+    this.setting(PREFIX + '.notify_on_user_deleted', '');
+    this.setting(PREFIX + '.notify_on_discussion_renamed', '');
+    this.setting(PREFIX + '.notify_on_discussion_locked', '');
+    this.setting(PREFIX + '.notify_on_discussion_unlocked', '');
     this.testing = false;
   }
 
@@ -117,43 +123,38 @@ export default class TelegramAuditAdminPage extends ExtensionPage {
       m('h2', app.translator.trans(PREFIX + '.admin.features_heading')),
       m('p.helpText', app.translator.trans(PREFIX + '.admin.features_intro')),
 
-      m('.Form-group', [
-        m(
-          Switch,
-          {
-            state: this._notifyRegister(),
-            onchange: this._toggleRegister.bind(this),
-          },
-          app.translator.trans(PREFIX + '.admin.notify_on_register_label')
-        ),
-        m('p.helpText', app.translator.trans(PREFIX + '.admin.notify_on_register_help')),
-      ]),
+      m('h4', app.translator.trans(PREFIX + '.admin.features_users')),
+      this._toggleSwitch('notify_on_register'),
+      this._toggleSwitch('notify_on_email_confirmed'),
+      this._toggleSwitch('notify_on_user_suspended'),
+      this._toggleSwitch('notify_on_user_unsuspended'),
+      this._toggleSwitch('notify_on_user_deleted'),
 
-      m('.Form-group', [
-        m(
-          Switch,
-          {
-            state: this._notifyEmailConfirmed(),
-            onchange: this._toggleEmailConfirmed.bind(this),
-          },
-          app.translator.trans(PREFIX + '.admin.notify_on_email_confirmed_label')
-        ),
-        m('p.helpText', app.translator.trans(PREFIX + '.admin.notify_on_email_confirmed_help')),
-      ]),
-
-      m('.Form-group', [
-        m(
-          Switch,
-          {
-            state: this._notifyFlag(),
-            onchange: this._toggleFlag.bind(this),
-          },
-          app.translator.trans(PREFIX + '.admin.notify_on_flag_label')
-        ),
-        m('p.helpText', app.translator.trans(PREFIX + '.admin.notify_on_flag_help')),
-      ]),
+      m('h4', app.translator.trans(PREFIX + '.admin.features_moderation')),
+      this._toggleSwitch('notify_on_flag'),
+      this._toggleSwitch('notify_on_flag_deleted'),
+      this._toggleSwitch('notify_on_discussion_locked'),
+      this._toggleSwitch('notify_on_discussion_unlocked'),
+      this._toggleSwitch('notify_on_discussion_renamed'),
 
       m('.Form-group.Form-controls', this.submitButton()),
+    ]);
+  }
+
+  _toggleSwitch(key) {
+    return m('.Form-group', [
+      m(
+        Switch,
+        {
+          state: this.setting(PREFIX + '.' + key, '')() === '1',
+          onchange: (value) => {
+            this.setting(PREFIX + '.' + key)(value ? '1' : '');
+            m.redraw();
+          },
+        },
+        app.translator.trans(PREFIX + '.admin.' + key + '_label')
+      ),
+      m('p.helpText', app.translator.trans(PREFIX + '.admin.' + key + '_help')),
     ]);
   }
 
@@ -165,18 +166,6 @@ export default class TelegramAuditAdminPage extends ExtensionPage {
     return this.setting(PREFIX + '.use_proxy', '')() === '1';
   }
 
-  _notifyRegister() {
-    return this.setting(PREFIX + '.notify_on_register', '1')() === '1';
-  }
-
-  _notifyEmailConfirmed() {
-    return this.setting(PREFIX + '.notify_on_email_confirmed', '1')() === '1';
-  }
-
-  _notifyFlag() {
-    return this.setting(PREFIX + '.notify_on_flag', '1')() === '1';
-  }
-
   _toggleTopic(value) {
     this.setting(PREFIX + '.use_topic_id')(value ? '1' : '');
     m.redraw();
@@ -184,21 +173,6 @@ export default class TelegramAuditAdminPage extends ExtensionPage {
 
   _toggleProxy(value) {
     this.setting(PREFIX + '.use_proxy')(value ? '1' : '');
-    m.redraw();
-  }
-
-  _toggleRegister(value) {
-    this.setting(PREFIX + '.notify_on_register')(value ? '1' : '');
-    m.redraw();
-  }
-
-  _toggleEmailConfirmed(value) {
-    this.setting(PREFIX + '.notify_on_email_confirmed')(value ? '1' : '');
-    m.redraw();
-  }
-
-  _toggleFlag(value) {
-    this.setting(PREFIX + '.notify_on_flag')(value ? '1' : '');
     m.redraw();
   }
 
