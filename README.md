@@ -4,7 +4,7 @@
 ![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 [![Latest Stable Version](https://img.shields.io/packagist/v/stezkoy/flarum-telegram-audit.svg)](https://packagist.org/packages/stezkoy/flarum-telegram-audit)
-[![Total Downloads](https://img.shields.io/packagist/dt/stezkoy/flarum-telegram-audit.svg)](https://packagist.org/packages/stezkoy/flarum-telegram-naudit)
+[![Total Downloads](https://img.shields.io/packagist/dt/stezkoy/flarum-telegram-audit.svg)](https://packagist.org/packages/stezkoy/flarum-telegram-audit)
 
 [Русская версия](README_RU.md)
 
