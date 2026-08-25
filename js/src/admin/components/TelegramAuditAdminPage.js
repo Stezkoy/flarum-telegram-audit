@@ -17,9 +17,11 @@ export default class TelegramAuditAdminPage extends ExtensionPage {
     this.setting(PREFIX + '.notify_on_user_suspended', '');
     this.setting(PREFIX + '.notify_on_user_unsuspended', '');
     this.setting(PREFIX + '.notify_on_user_deleted', '');
+    this.setting(PREFIX + '.notify_on_user_gdpr_erased', '');
     this.setting(PREFIX + '.notify_on_discussion_renamed', '');
     this.setting(PREFIX + '.notify_on_discussion_locked', '');
     this.setting(PREFIX + '.notify_on_discussion_unlocked', '');
+    this.setting(PREFIX + '.notify_on_discussion_deleted', '');
     this.testing = false;
   }
 
@@ -129,12 +131,14 @@ export default class TelegramAuditAdminPage extends ExtensionPage {
       this._toggleSwitch('notify_on_user_suspended'),
       this._toggleSwitch('notify_on_user_unsuspended'),
       this._toggleSwitch('notify_on_user_deleted'),
+      this._toggleSwitch('notify_on_user_gdpr_erased'),
 
       m('h4', app.translator.trans(PREFIX + '.admin.features_moderation')),
       this._toggleSwitch('notify_on_flag'),
       this._toggleSwitch('notify_on_flag_deleted'),
       this._toggleSwitch('notify_on_discussion_locked'),
       this._toggleSwitch('notify_on_discussion_unlocked'),
+      this._toggleSwitch('notify_on_discussion_deleted'),
       this._toggleSwitch('notify_on_discussion_renamed'),
 
       m('.Form-group.Form-controls', this.submitButton()),

@@ -1,7 +1,7 @@
 {
   "name": "stezkoy-flarum-telegram-audit",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scripts": {
     "dev": "webpack --mode development --watch",
     "build": "webpack --mode production"
